@@ -11,6 +11,8 @@ It writes:
     preview.svg, preview.png          every expression on one sheet
     faces.js                          the list of expressions, for the
                                       landing page (index.html)
+    colors.css                        the Earthling's colors, for the
+                                      landing page
 
 The body (antennae, head, face) is written once, below. Each expression
 adds only what's different: its eyes, its mouth, and anything extra (a
@@ -240,6 +242,16 @@ def preview(names):
             f'<rect width="{w}" height="{h}" fill="#ffffff"/>{"".join(parts)}</svg>\n')
 
 
+def colors_css():
+    """The Earthling's colors as page variables, so the landing page never
+    retypes them."""
+    rows = "\n".join(f"  --ee-{k}: {v};" for k, v in (("green", C["green"]), ("dark", C["dark"]), ("face", C["face"])))
+    return ("/* The Earthling's colors, for the landing page. Written by\n"
+            "   source/build.py from COLORS: don't edit this file; change build.py\n"
+            "   and run it again. */\n\n"
+            f":root {{\n{rows}\n}}\n")
+
+
 def faces_js():
     """The landing page's list of faces and sizes, in sheet order."""
     rows = ",\n".join(f'  {{ name: "{n}", label: "{label}" }}' for n, (label, _, _) in EXPRESSIONS.items())
@@ -262,6 +274,7 @@ def main():
         (ROOT / "svg" / f"earthling-{name}.svg").write_text(svg(name, label, behind, front), newline="\r\n")
     (ROOT / "preview.svg").write_text(preview(list(EXPRESSIONS)), newline="\r\n")
     (ROOT / "faces.js").write_text(faces_js(), newline="\r\n")
+    (ROOT / "colors.css").write_text(colors_css(), newline="\r\n")
 
     rsvg = shutil.which("rsvg-convert")
     if not rsvg:
