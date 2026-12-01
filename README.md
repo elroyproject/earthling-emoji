@@ -80,6 +80,7 @@ a copy of its own.
 | `faces.js` | The list of faces and sizes. **Written by `build.py`**, so adding or removing a face updates the page too |
 | `elroy-core.js` | The one place the code names the Elroy Project core's address (the owner, the footer, the shared look) |
 | `404.html`, `foot.js` | "Page not found", with the shared footer |
+| `images/share.jpg` | The picture shown when the site or this repository is shared |
 | `CNAME`, `.nojekyll` | The site's address, and "serve every file as it is" |
 
 A face can be linked directly: `earthlingemoji.com/?face=wink`. How every
