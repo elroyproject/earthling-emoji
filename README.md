@@ -1,46 +1,98 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 # earthling-emoji
-a planet-friendly, open-source emoji character for universal use
+A planet-friendly, open-source emoji character for universal use.
 
-![Earthling Emoji](./assets/icons/earthling-smile-icon.png)
+![The Earthling in 14 expressions](./preview.png)
 
----
-
-## 🎨 About the Project
-Earthlings are champions of nature, always striving to protect and beautify our home planet. The **Earthling Emoji** was created to provide a planet-friendly, open-source avatar and emoji option to celebrate our dedication, our progress, and our victories.
+Earthlings are champions of nature, always striving to protect and beautify
+our home planet. The **Earthling Emoji** gives people a planet-friendly,
+open-source avatar and emoji to celebrate our care, our progress, and our
+victories.
 
 * **Creator:** Heather Succio
-* **Status:** Open Source / Creative Commons
+* **Part of:** [Elroy Project](https://elroyproject.com)
+* **Status:** Open source, Creative Commons
 
 ---
 
-## 📥 Download Assets
-You can find the following assets in this repository:
-* **High-Res icon images:** PNG files found in the `/assets/icons` folder.
-* **Source-vector files:** Scalable AI and SVG files found in the `/assets/raw` folder.
-* **README:** Use guidelines.
-* **LICENSE:** License details.
+## The expressions
+
+| | Name | | Name |
+|---|---|---|---|
+| ![](./png/72/earthling-smile.png) | `smile` | ![](./png/72/earthling-frown.png) | `frown` |
+| ![](./png/72/earthling-grin.png) | `grin` | ![](./png/72/earthling-laughing.png) | `laughing` |
+| ![](./png/72/earthling-heart-eyes.png) | `heart-eyes` | ![](./png/72/earthling-wink.png) | `wink` |
+| ![](./png/72/earthling-crying.png) | `crying` | ![](./png/72/earthling-worried.png) | `worried` |
+| ![](./png/72/earthling-surprised.png) | `surprised` | ![](./png/72/earthling-sleepy.png) | `sleepy` |
+| ![](./png/72/earthling-thumbs-up.png) | `thumbs-up` | ![](./png/72/earthling-waving.png) | `waving` |
+| ![](./png/72/earthling-celebrating.png) | `celebrating` | ![](./png/72/earthling-thinking.png) | `thinking` |
+
+## Download
+
+| Folder | What's in it |
+|---|---|
+| `svg/` | **Vector files**, one per expression. Sharp at any size, and editable in Illustrator, Figma, Inkscape, or any vector app |
+| `png/72/` | Small PNGs, for chat apps and custom emoji (Slack, Discord) |
+| `png/512/` | Medium PNGs, for avatars and profile pictures |
+| `png/1024/` | Large PNGs, for print and app icons |
+| `preview.png` | Every expression on one sheet |
+
+Every file is named `earthling-<name>`, so `earthling-thumbs-up.svg` and
+`png/512/earthling-thumbs-up.png` are the same face. PNGs have a clear
+background.
 
 ---
 
-## ⚖️ Licensing & Attribution
-This work is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+## Licensing and attribution
 
-### How to Credit
-You are free to share, remix, and use this character commercially. We simply ask that you provide the following attribution:
+This work is licensed under the **Creative Commons Attribution 4.0
+International (CC BY 4.0)** license.
+
+### How to credit
+You're free to share, remix, and use this character commercially. We simply
+ask that you give this credit:
 
 > **"Earthling Emoji" by Heather Succio (Licensed under CC BY 4.0)**
 
-For full license details, see the [LICENSE](./LICENSE) file in this repository or visit [CreativeCommons.org](https://creativecommons.org/licenses/by/4.0/).
+For full license details, see the [LICENSE](./LICENSE) file in this
+repository or visit
+[CreativeCommons.org](https://creativecommons.org/licenses/by/4.0/).
+
+## Usage guidelines
+* **Do:** Use it in your apps, games, and personal projects.
+* **Do:** Feel free to change the colors or expressions to fit your needs.
+* **Don't:** Claim ownership of the character, or use the "Earthling Emoji"
+  name to suggest an official endorsement by Heather Succio.
 
 ---
 
-## 🚀 Usage Guidelines
-* **Do:** Use this in your apps, games, and personal projects.
-* **Do:** Feel free to modify the colors or expressions to fit your needs.
-* **Don't:** Claim ownership of the character or use the "Earthling Emoji" name to imply an official endorsement by Heather Succio.
+## Making changes
+
+Every expression is built from one drawing of the Earthling's body, in
+`source/build.py`. The body (antennae, head, and face) is written once;
+each expression adds only its own eyes, mouth, and extras.
+
+* **A new expression:** add one entry to `EXPRESSIONS` in
+  `source/build.py`.
+* **The Earthling's colors or shape:** change `COLORS` or `BODY`, and every
+  expression follows.
+* **After any change,** run `python3 source/build.py` from the top of the
+  repository. It rewrites every SVG and PNG and the preview sheet. PNGs
+  need `rsvg-convert` (`brew install librsvg` on a Mac); see the top of
+  `build.py`.
+
+`source/illustrator/` keeps the original Illustrator files for Smile and
+Frown. The SVGs are now the source of truth: Illustrator opens them
+directly.
+
+## History
+
+The Earthling began as two expressions, Smile and Frown, drawn in
+Illustrator. In November 2026 it was redrawn as plain vector shapes (the
+original mouths were small embedded pictures), and twelve new expressions
+were added.
 
 ---
 
-*Find more from us at https://earthlingemoji.com*
+*Find more at [earthlingemoji.com](https://earthlingemoji.com)*
