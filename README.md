@@ -3,7 +3,7 @@
 # earthling-emoji
 A planet-friendly, open-source emoji character for universal use.
 
-![The Earthling in 14 expressions](./preview.png)
+![The Earthling in 9 expressions](./preview.png)
 
 Earthlings are champions of nature, always striving to protect and beautify
 our home planet. The **Earthling Emoji** gives people a planet-friendly,
@@ -18,15 +18,11 @@ victories.
 
 ## The expressions
 
-| | Name | | Name |
-|---|---|---|---|
-| ![](./png/72/earthling-smile.png) | `smile` | ![](./png/72/earthling-frown.png) | `frown` |
-| ![](./png/72/earthling-grin.png) | `grin` | ![](./png/72/earthling-laughing.png) | `laughing` |
-| ![](./png/72/earthling-heart-eyes.png) | `heart-eyes` | ![](./png/72/earthling-wink.png) | `wink` |
-| ![](./png/72/earthling-crying.png) | `crying` | ![](./png/72/earthling-worried.png) | `worried` |
-| ![](./png/72/earthling-surprised.png) | `surprised` | ![](./png/72/earthling-sleepy.png) | `sleepy` |
-| ![](./png/72/earthling-thumbs-up.png) | `thumbs-up` | ![](./png/72/earthling-waving.png) | `waving` |
-| ![](./png/72/earthling-celebrating.png) | `celebrating` | ![](./png/72/earthling-thinking.png) | `thinking` |
+| | Name | | Name | | Name |
+|---|---|---|---|---|---|
+| ![](./png/72/earthling-smile.png) | `smile` | ![](./png/72/earthling-frown.png) | `frown` | ![](./png/72/earthling-heart-eyes.png) | `heart-eyes` |
+| ![](./png/72/earthling-wink.png) | `wink` | ![](./png/72/earthling-crying.png) | `crying` | ![](./png/72/earthling-worried.png) | `worried` |
+| ![](./png/72/earthling-sleepy.png) | `sleepy` | ![](./png/72/earthling-thinking.png) | `thinking` | ![](./png/72/earthling-celebrating.png) | `celebrating` |
 
 ## Download
 
@@ -38,8 +34,8 @@ victories.
 | `png/1024/` | Large PNGs, for print and app icons |
 | `preview.png` | Every expression on one sheet |
 
-Every file is named `earthling-<name>`, so `earthling-thumbs-up.svg` and
-`png/512/earthling-thumbs-up.png` are the same face. PNGs have a clear
+Every file is named `earthling-<name>`, so `earthling-wink.svg` and
+`png/512/earthling-wink.png` are the same face. PNGs have a clear
 background.
 
 ---
@@ -71,10 +67,15 @@ repository or visit
 
 Every expression is built from one drawing of the Earthling's body, in
 `source/build.py`. The body (antennae, head, and face) is written once;
-each expression adds only its own eyes, mouth, and extras.
+each expression adds only its own eyes, mouth, and extras, from one set of
+shared measurements: every eye sits in the same place at the same size,
+every mouth uses the same line within the original smile's width, and
+every line has round ends and soft corners. Keep new expressions to the
+same measurements, so the set stays cohesive.
 
 * **A new expression:** add one entry to `EXPRESSIONS` in
-  `source/build.py`.
+  `source/build.py`. To remove one, delete its entry; the next build
+  removes its files too.
 * **The Earthling's colors or shape:** change `COLORS` or `BODY`, and every
   expression follows.
 * **After any change,** run `python3 source/build.py` from the top of the
@@ -90,9 +91,6 @@ directly.
 
 The Earthling began as two expressions, Smile and Frown, drawn in
 Illustrator. In November 2026 it was redrawn as plain vector shapes (the
-original mouths were small embedded pictures), and twelve new expressions
-were added.
-
----
-
-*Find more at [earthlingemoji.com](https://earthlingemoji.com)*
+original mouths were small embedded pictures), and seven new expressions
+were added: heart eyes, wink, crying, worried, sleepy, thinking, and
+celebrating.
