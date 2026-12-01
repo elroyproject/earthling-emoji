@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- ==========================================================================
+     EARTHLING EMOJI: earthlingemoji.com
+     ==========================================================================
+     The landing page. Pick a face, download it at any size, and copy the
+     credit line. The faces come from faces.js, which source/build.py
+     writes; the downloads are the files in png/ and svg/ in this same
+     repository, so the page never keeps a copy. The owner, the footer,
+     and the shared look come from the Elroy Project core, through
+     elroy-core.js.
+     ========================================================================== -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy: code, styles, and images only from this site,
+     the Elroy Project core, and Google Fonts. No inline scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://core.elroyproject.com; style-src 'self' https://core.elroyproject.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Earthling Emoji</title>
+<meta name="description" content="A planet-friendly, open-source emoji character, free for everyone. Download the Earthling in nine expressions.">
+<link rel="canonical" href="https://earthlingemoji.com/">
+<meta property="og:title" content="Earthling Emoji">
+<meta property="og:description" content="A planet-friendly, open-source emoji character, free for everyone.">
+<meta property="og:image" content="https://earthlingemoji.com/png/1024/earthling-smile.png">
+<meta property="og:url" content="https://earthlingemoji.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/svg/earthling-smile.svg">
+<link rel="icon" type="image/png" sizes="72x72" href="/png/72/earthling-smile.png">
+<link rel="apple-touch-icon" href="/png/512/earthling-smile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Varela+Round&display=swap" rel="stylesheet">
+<!-- The Elroy Project core's look, then the page's own. -->
+<link rel="stylesheet" href="https://core.elroyproject.com/v1/atlas.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="page-header ee-hero">
+    <img class="ee-hero-face" src="svg/earthling-smile.svg" alt="" width="160" height="160">
+    <div>
+        <h1>Earthling Emoji</h1>
+        <p class="by" id="by"></p>
+        <p class="ee-lede">A planet-friendly, open-source emoji for everyone. Earthlings are champions of nature, always working to protect and care for our home planet. Use the Earthling to celebrate your care, your progress, and your wins.</p>
+        <p class="ee-actions">
+            <a class="ee-btn" href="#faces">Choose a face</a>
+            <a class="ee-btn ee-btn-quiet" href="https://github.com/elroyproject/earthling-emoji/archive/refs/heads/main.zip">Download the whole set</a>
+        </p>
+        <noscript><p class="no-run">This page needs JavaScript to choose a face. Every file is also on <a href="https://github.com/elroyproject/earthling-emoji">GitHub</a>.</p></noscript>
+    </div>
+</header>
+
+<main>
+    <section class="ee-section" id="faces" aria-labelledby="facesTitle">
+        <h2 id="facesTitle">Choose your Earthling</h2>
+        <p class="ee-note">Choose a face, then download it at the size you need. Every file has a clear background.</p>
+        <div class="ee-picker">
+            <div class="ee-grid" id="grid" role="group" aria-label="Earthling faces"></div>
+            <div class="ee-pick" id="pick" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section class="ee-section" aria-labelledby="creditTitle">
+        <h2 id="creditTitle">Give credit</h2>
+        <p class="ee-note">The Earthling is free to share, change, and use, even in things you sell. All we ask is this credit, wherever you use it:</p>
+        <div class="ee-credit">
+            <p id="credit">“Earthling Emoji” by Heather Succio (Licensed under CC BY 4.0)</p>
+            <button type="button" class="ee-btn" id="copyCredit">Copy the credit</button>
+            <span class="ee-status" id="copyStatus" role="status"></span>
+        </div>
+        <p class="ee-note">The full license is <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.</p>
+    </section>
+
+    <section class="ee-section" aria-labelledby="useTitle">
+        <h2 id="useTitle">Ways to use it</h2>
+        <div class="ee-uses">
+            <div class="content-card">
+                <h3 class="card-heading">In chat</h3>
+                <p>Add the small PNG as a custom emoji in Slack, Discord, or Teams. Name it after the face, like <code>:earthling-smile:</code>.</p>
+            </div>
+            <div class="content-card">
+                <h3 class="card-heading">As a profile picture</h3>
+                <p>The medium PNG fits most profile pictures and avatars, from email to social media.</p>
+            </div>
+            <div class="content-card">
+                <h3 class="card-heading">In print and design</h3>
+                <p>The SVG stays sharp at any size, for posters, stickers, and slides. The large PNG works too.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ee-section" aria-labelledby="rulesTitle">
+        <h2 id="rulesTitle">A few simple rules</h2>
+        <ul class="ee-rules">
+            <li><strong>Do</strong> use it in your apps, games, classes, and projects.</li>
+            <li><strong>Do</strong> change its colors or expressions to fit your needs.</li>
+            <li><strong>Don't</strong> claim the character as your own, or use the “Earthling Emoji” name to suggest an official endorsement.</li>
+        </ul>
+    </section>
+
+    <section class="ee-section" aria-labelledby="moreTitle">
+        <h2 id="moreTitle">Make your own</h2>
+        <p class="ee-note">Every file, the original artwork, and the tools to make new faces are on <a href="https://github.com/elroyproject/earthling-emoji">GitHub</a>.</p>
+    </section>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+/* ==========================================================================
+   EARTHLING EMOJI: the landing page's own look
+   ==========================================================================
+   The base text, fonts, page frame, header, footer, and content cards
+   come from the Elroy Project core (atlas.css). This file adds the
+   Earthling's colors, the hero, the face picker, and the downloads.
+   ========================================================================== */
+
+:root {
+  /* The Earthling's own colors, from source/build.py. */
+  --ee-green: #5a9129;
+  --ee-dark: #456f20;
+  --ee-face: #74c1df;
+  /* Tints for backgrounds behind the faces. */
+  --ee-tint: #eef6e6;
+  --ee-tint-strong: #dcebcb;
+}
+
+/* ---------- The hero ---------- */
+
+.ee-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.ee-hero-face {
+  width: 160px;
+  height: 160px;
+  background: var(--ee-tint);
+  border-radius: 50%;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+.ee-hero .by {
+  margin: -0.4rem 0 0.9rem;
+}
+
+.ee-lede {
+  max-width: 40rem;
+  font-size: 1.1rem !important;
+  line-height: 1.55;
+  color: var(--text-primary) !important;
+}
+
+.ee-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.1rem 0 0 !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.ee-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--ee-dark);
+  background: var(--ee-dark);
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ee-btn:hover {
+  background: #375a19;
+  border-color: #375a19;
+}
+
+.ee-btn-quiet {
+  background: #ffffff;
+  color: var(--ee-dark);
+}
+
+.ee-btn-quiet:hover {
+  background: var(--ee-tint);
+  border-color: var(--ee-dark);
+}
+
+.ee-btn:focus-visible,
+.ee-face:focus-visible,
+.ee-dl:focus-visible {
+  outline: 3px solid var(--ee-face);
+  outline-offset: 3px;
+}
+
+/* ---------- Sections ---------- */
+
+.ee-section {
+  margin: 0 0 3rem;
+}
+
+.ee-section h2 {
+  font-family: 'ADLaM Display', 'Varela Round', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.ee-note {
+  max-width: 44rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+
+.ee-section a:not(.ee-btn):not(.ee-dl) {
+  color: var(--ee-dark);
+  font-weight: 700;
+}
+
+/* ---------- The face picker ---------- */
+
+/* The grid of faces on the left; the chosen face and its downloads on
+   the right. On phones, the chosen face sits under the grid. */
+.ee-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: 2rem;
+  align-items: start;
+}
+
+.ee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ee-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.5rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ee-face img {
+  width: 96px;
+  height: 96px;
+}
+
+.ee-face:hover {
+  background: var(--ee-tint);
+  border-color: var(--ee-green);
+}
+
+.ee-face[aria-pressed="true"] {
+  background: var(--ee-tint-strong);
+  border-color: var(--ee-dark);
+}
+
+.ee-pick {
+  position: sticky;
+  top: 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.ee-pick-face {
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+  background: var(--ee-tint);
+  border-radius: 50%;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+.ee-pick-name {
+  font-family: 'ADLaM Display', 'Varela Round', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0.6rem 0 0.1rem;
+}
+
+.ee-pick-file {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.ee-dls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.ee-dl {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--ee-dark);
+  border-radius: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.ee-dl:hover {
+  background: var(--ee-tint);
+}
+
+.ee-dl-name {
+  display: block;
+  font-weight: 700;
+  color: var(--ee-dark);
+}
+
+.ee-dl-use {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Credit, uses, rules ---------- */
+
+.ee-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  background: var(--ee-tint);
+  border-left: 6px solid var(--ee-green);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1rem;
+  max-width: 44rem;
+}
+
+.ee-credit p {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ee-status {
+  font-size: 0.9rem;
+  color: var(--ee-dark);
+  font-weight: 700;
+}
+
+.ee-uses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ee-uses .content-card {
+  margin: 0;
+  padding: 1.25rem;
+}
+
+.ee-rules {
+  max-width: 44rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.ee-rules strong {
+  color: var(--text-primary);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 760px) {
+  .ee-hero {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .ee-hero-face {
+    width: 120px;
+    height: 120px;
+  }
+  .ee-picker {
+    grid-template-columns: 1fr;
+  }
+  .ee-grid {
+    gap: 0.5rem;
+  }
+  .ee-face {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.25rem 0.5rem;
+  }
+  .ee-face img {
+    width: 64px;
+    height: 64px;
+  }
+  .ee-pick {
+    position: static;
+  }
+  .ee-uses {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ee-btn, .ee-face, .ee-dl { transition: none; }
+}

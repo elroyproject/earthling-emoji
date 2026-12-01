@@ -12,6 +12,8 @@ victories.
 
 * **Creator:** Heather Succio
 * **Part of:** [Elroy Project](https://elroyproject.com)
+* **Website:** [earthlingemoji.com](https://earthlingemoji.com), where anyone
+  can choose a face and download it
 * **Status:** Open source, Creative Commons
 
 ---
@@ -63,6 +65,26 @@ repository or visit
 
 ---
 
+## The website
+
+**earthlingemoji.com** is served from this repository by GitHub Pages. It
+lets anyone choose a face, download it at any size, and copy the credit
+line. It offers the files in `png/` and `svg/` directly, so it never keeps
+a copy of its own.
+
+| File | What it holds |
+|---|---|
+| `index.html` | The landing page |
+| `site.js` | Draws the faces and their downloads, and copies the credit |
+| `site.css` | The page's look, on top of the Elroy Project core's |
+| `faces.js` | The list of faces and sizes. **Written by `build.py`**, so adding or removing a face updates the page too |
+| `elroy-core.js` | The one place the code names the Elroy Project core's address (the owner, the footer, the shared look) |
+| `404.html`, `foot.js` | "Page not found", with the shared footer |
+| `CNAME`, `.nojekyll` | The site's address, and "serve every file as it is" |
+
+A face can be linked directly: `earthlingemoji.com/?face=wink`. How every
+Elroy Project site writes and looks is in the core's VOICE.md.
+
 ## Making changes
 
 Every expression is built from one drawing of the Earthling's body, in
@@ -79,7 +101,8 @@ same measurements, so the set stays cohesive.
 * **The Earthling's colors or shape:** change `COLORS` or `BODY`, and every
   expression follows.
 * **After any change,** run `python3 source/build.py` from the top of the
-  repository. It rewrites every SVG and PNG and the preview sheet. PNGs
+  repository. It rewrites every SVG and PNG, the preview sheet, and the
+  website's list of faces. PNGs
   need `rsvg-convert` (`brew install librsvg` on a Mac); see the top of
   `build.py`.
 
