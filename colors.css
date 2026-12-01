@@ -1,0 +1,9 @@
+/* The Earthling's colors, for the landing page. Written by
+   source/build.py from COLORS: don't edit this file; change build.py
+   and run it again. */
+
+:root {
+  --ee-green: #5a9129;
+  --ee-dark: #456f20;
+  --ee-face: #74c1df;
+}

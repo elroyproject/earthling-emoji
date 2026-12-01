@@ -2,15 +2,13 @@
    EARTHLING EMOJI: the landing page's own look
    ==========================================================================
    The base text, fonts, page frame, header, footer, and content cards
-   come from the Elroy Project core (atlas.css). This file adds the
-   Earthling's colors, the hero, the face picker, and the downloads.
+   come from the Elroy Project core (atlas.css), and the Earthling's own
+   colors (--ee-green, --ee-dark, --ee-face) from colors.css, which
+   source/build.py writes. This file adds the hero, the face picker, and
+   the downloads.
    ========================================================================== */
 
 :root {
-  /* The Earthling's own colors, from source/build.py. */
-  --ee-green: #5a9129;
-  --ee-dark: #456f20;
-  --ee-face: #74c1df;
   /* Tints for backgrounds behind the faces. */
   --ee-tint: #eef6e6;
   --ee-tint-strong: #dcebcb;

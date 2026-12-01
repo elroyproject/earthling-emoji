@@ -77,11 +77,13 @@ a copy of its own.
 | `index.html` | The landing page |
 | `site.js` | Draws the faces and their downloads, and copies the credit |
 | `site.css` | The page's look, on top of the Elroy Project core's |
+| `colors.css` | The Earthling's colors, for the page. **Written by `build.py`**, so the colors are only ever typed there |
 | `faces.js` | The list of faces and sizes. **Written by `build.py`**, so adding or removing a face updates the page too |
 | `elroy-core.js` | The one place the code names the Elroy Project core's address (the owner, the footer, the shared look) |
 | `404.html`, `foot.js` | "Page not found", with the shared footer |
 | `images/share.jpg` | The picture shown when the site or this repository is shared |
 | `CNAME`, `.nojekyll` | The site's address, and "serve every file as it is" |
+| `.github/workflows/check-links.yml`, `.lycheeignore` | The weekly link check (the core's shared one), and the sites this repository skips |
 
 A face can be linked directly: `earthlingemoji.com/?face=wink`. How every
 Elroy Project site writes and looks is in the core's VOICE.md.
@@ -103,7 +105,7 @@ same measurements, so the set stays cohesive.
   expression follows.
 * **After any change,** run `python3 source/build.py` from the top of the
   repository. It rewrites every SVG and PNG, the preview sheet, and the
-  website's list of faces. PNGs
+  website's list of faces and colors. PNGs
   need `rsvg-convert` (`brew install librsvg` on a Mac); see the top of
   `build.py`.
 
