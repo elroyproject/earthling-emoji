@@ -235,6 +235,14 @@
   color: var(--text-secondary);
 }
 
+/* The trademark sign after the name in the hero. */
+.ee-tm {
+  font-size: 0.4em;
+  vertical-align: super;
+  margin-left: 0.1em;
+  font-weight: 400;
+}
+
 /* ---------- Credit, uses, rules ---------- */
 
 .ee-credit {

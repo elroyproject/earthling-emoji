@@ -1,6 +1,7 @@
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Artwork: CC0 1.0](https://img.shields.io/badge/Artwork-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-lightgrey.svg)](./LICENSE-CODE)
 
-# earthling-emoji
+# Earthling Emoji™
 A planet-friendly, open-source emoji character for universal use.
 
 ![The Earthling in 9 expressions](./preview.png)
@@ -8,13 +9,15 @@ A planet-friendly, open-source emoji character for universal use.
 Earthlings are champions of nature, always striving to protect and beautify
 our home planet. The **Earthling Emoji** gives people a planet-friendly,
 open-source avatar and emoji to celebrate our care, our progress, and our
-victories.
+victories. It's in the public domain: use it anywhere, for anything, with
+no credit needed.
 
 * **Creator:** Heather Succio
 * **Part of:** [Elroy Project](https://elroyproject.com)
 * **Website:** [earthlingemoji.com](https://earthlingemoji.com), where anyone
   can choose a face and download it
-* **Status:** Open source, Creative Commons
+* **License:** Artwork in the public domain ([CC0 1.0](./LICENSE)); code
+  under the [MIT License](./LICENSE-CODE)
 
 ---
 
@@ -42,26 +45,37 @@ background.
 
 ---
 
-## Licensing and attribution
+## License
 
-This work is licensed under the **Creative Commons Attribution 4.0
-International (CC BY 4.0)** license.
+**The artwork is in the public domain.** Every Earthling drawing in this
+repository (`svg/`, `png/`, the preview sheet, `images/`, and the drawing
+in `source/`) is dedicated to the public domain under
+[CC0 1.0 Universal](./LICENSE). You can copy it, change it, share it, and
+use it in anything, including things you sell, without asking and
+without giving credit.
 
-### How to credit
-You're free to share, remix, and use this character commercially. We simply
-ask that you give this credit:
+**The code is MIT licensed.** `source/build.py` and the website's code
+are under the [MIT License](./LICENSE-CODE). If you reuse the code
+itself, keep its license notice with it. That's the only condition, and
+it never applies to the pictures.
 
-> **"Earthling Emoji" by Heather Succio (Licensed under CC BY 4.0)**
+### Credit is welcome, never required
+If you'd like to say where the Earthling came from, this line is plenty:
 
-For full license details, see the [LICENSE](./LICENSE) file in this
-repository or visit
-[CreativeCommons.org](https://creativecommons.org/licenses/by/4.0/).
+> Earthling Emoji, earthlingemoji.com
 
-## Usage guidelines
-* **Do:** Use it in your apps, games, and personal projects.
-* **Do:** Feel free to change the colors or expressions to fit your needs.
-* **Don't:** Claim ownership of the character, or use the "Earthling Emoji"
-  name to suggest an official endorsement by Heather Succio.
+### The name
+"Earthling Emoji™" is the name of this project. You're welcome to call the
+character the Earthling or Earthling Emoji when you share it, use it, or
+build on it. The one thing we ask is that you don't present your own
+product, pack, or version as *the* official Earthling Emoji project. The
+CC0 dedication covers the artwork; it doesn't cover the name.
+
+## Ways to share it
+* **Do:** Use it in your apps, games, classes, campaigns, and merch.
+* **Do:** Change its colors or expressions, or add new faces.
+* **Do:** Put it in sticker packs and custom emoji sets for your
+  community. That's how it spreads.
 
 ---
 
@@ -69,8 +83,8 @@ repository or visit
 
 **earthlingemoji.com** is served from this repository by GitHub Pages. It
 lets anyone choose a face, download it at any size, and copy the credit
-line. It offers the files in `png/` and `svg/` directly, so it never keeps
-a copy of its own.
+line (credit is optional). It offers the files in `png/` and `svg/`
+directly, so it never keeps a copy of its own.
 
 | File | What it holds |
 |---|---|
@@ -82,6 +96,7 @@ a copy of its own.
 | `elroy-core.js` | The one place the code names the Elroy Project core's address (the owner, the footer, the shared look) |
 | `404.html`, `foot.js` | "Page not found", with the shared footer |
 | `images/share.jpg` | The picture shown when the site or this repository is shared |
+| `LICENSE`, `LICENSE-CODE` | The artwork's public-domain dedication (CC0), and the code's MIT license |
 | `CNAME`, `.nojekyll` | The site's address, and "serve every file as it is" |
 | `.github/workflows/check-links.yml`, `.lycheeignore` | The weekly link check (the core's shared one), and the sites this repository skips |
 
@@ -119,4 +134,6 @@ The Earthling began as two expressions, Smile and Frown, drawn in
 Illustrator. In November 2026 it was redrawn as plain vector shapes (the
 original mouths were small embedded pictures), and seven new expressions
 were added: heart eyes, wink, crying, worried, sleepy, thinking, and
-celebrating.
+celebrating. In December 2026 the artwork moved from CC BY 4.0 to the
+public domain (CC0), so it can travel anywhere without conditions, and
+the code got its own MIT license.

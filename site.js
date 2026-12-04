@@ -2,7 +2,8 @@
    EARTHLING EMOJI: the landing page
    ==========================================================================
    Draws the grid of faces from faces.js (written by source/build.py),
-   shows the chosen face with its downloads, and copies the credit line.
+   shows the chosen face with its downloads, and copies the optional
+   credit line.
    The owner tag and the footer come from the Elroy Project core.
 
      id="grid"       one button per face
@@ -81,7 +82,7 @@ $("grid").addEventListener("click", e => {
 const asked = new URLSearchParams(location.search).get("face");
 choose(asked, { remember: false });
 
-/* Copy the credit. */
+/* Copy the optional credit line. */
 $("copyCredit").addEventListener("click", async () => {
   const text = $("credit").textContent.trim();
   try {
