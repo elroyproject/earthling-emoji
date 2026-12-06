@@ -1,7 +1,7 @@
 [![Artwork: CC0 1.0](https://img.shields.io/badge/Artwork-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-lightgrey.svg)](./LICENSE-CODE)
 
-# Earthling Emoji
+# Earthling Emoji™
 A planet-friendly, open-source emoji character for universal use.
 
 ![The Earthling in 12 expressions](./preview.png)
@@ -39,14 +39,16 @@ no credit needed.
 | `png/512/` | Medium PNGs, for avatars and profile pictures |
 | `png/1024/` | Large PNGs, for print and app icons |
 | `preview.png` | Every expression on one sheet |
-| `packs/` | **Chat packs:** every face at 128 pixels, named and zipped for Slack (`earthling-smile`) and Discord (`earthling_smile`), with how to add them |
+| `packs/` | **Ready-made downloads:** the whole set (every SVG and PNG, artwork only), and chat packs with every face at 128 pixels, named and zipped for Slack (`earthling-smile`) and Discord (`earthling_smile`), with how to add them |
 
 Every file is named `earthling-<name>`, so `earthling-wink.svg` and
 `png/512/earthling-wink.png` are the same face. PNGs have a clear
 background.
 
-### Chat packs
-For a whole team or community, the easiest start is a chat pack:
+### The whole set and chat packs
+[The whole set](./packs/earthling-emoji-whole-set.zip) holds every face
+as SVG and PNG, artwork only. For a whole team or community, the
+easiest start is a chat pack:
 [Slack](./packs/earthling-emoji-slack.zip) or
 [Discord](./packs/earthling-emoji-discord.zip). Each zip holds every face,
 sized and named the way that app expects, plus a short `HOW-TO-ADD.txt`.
@@ -92,7 +94,8 @@ CC0 dedication covers the artwork; it doesn't cover the name.
 ## The website
 
 **earthlingemoji.com** is served from this repository by GitHub Pages. It
-lets anyone choose a face and download it at any size. It offers the files in `png/` and `svg/`
+lets anyone download the whole set or a chat pack, or choose a single
+face at any size. It offers the files in `png/` and `svg/`
 directly, so it never keeps a copy of its own.
 
 | File | What it holds |
@@ -128,8 +131,8 @@ same measurements, so the set stays cohesive.
 * **The Earthling's colors or shape:** change `COLORS` or `BODY`, and every
   expression follows.
 * **After any change,** run `python3 source/build.py` from the top of the
-  repository. It rewrites every SVG and PNG, the preview sheet, the chat
-  packs, and the website's list of faces and colors. PNGs
+  repository. It rewrites every SVG and PNG, the preview sheet, the
+  downloads in `packs/`, and the website's list of faces and colors. PNGs
   need `rsvg-convert` (`brew install librsvg` on a Mac); see the top of
   `build.py`.
 

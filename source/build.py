@@ -16,6 +16,9 @@ It writes:
     packs/earthling-emoji-slack.zip   every face at 128 pixels, named for
     packs/earthling-emoji-discord.zip Slack (earthling-smile) and Discord
                                       (earthling_smile), with how to add them
+    packs/earthling-emoji-whole-set.zip
+                                      the artwork only: every SVG and PNG,
+                                      and the preview sheet
 
 The body (antennae, head, face) is written once, below. Each expression
 adds only what's different: its eyes, its mouth, and anything extra (a
@@ -390,8 +393,9 @@ def main():
     except ImportError:
         pass
     write_packs(rsvg)
+    write_whole_set()
     print(f"Wrote {len(EXPRESSIONS)} expressions as SVG and PNG ({', '.join(map(str, SIZES))}), "
-          f"plus the preview and the Slack and Discord packs.")
+          f"plus the preview, the Slack and Discord packs, and the whole set.")
 
 
 # ------------------------------------------------------------ chat packs
@@ -451,6 +455,41 @@ def zip_entry(z, name, data):
     info.compress_type = zipfile.ZIP_DEFLATED
     info.external_attr = 0o644 << 16
     z.writestr(info, data)
+
+
+WHOLE_SET_ABOUT = """EARTHLING EMOJI: THE WHOLE SET
+{count} expressions, each as an SVG and as PNGs at {sizes} pixels,
+all with clear backgrounds. preview.png shows every face on one sheet.
+
+  svg/    sharp at any size, for print and design
+  png/    {size_notes}
+
+Public domain (CC0): use them anywhere, for anything, no credit needed.
+Please don't present your own version as the official Earthling Emoji
+project; the name belongs to the project.
+
+Chat packs for Slack and Discord, and single faces:
+https://earthlingemoji.com
+"""
+
+SIZE_NOTES = {72: "72 for chat", 512: "512 for profile pictures", 1024: "1024 for print"}
+
+
+def write_whole_set():
+    """The artwork only, for anyone who wants every face at once."""
+    folder = "earthling-emoji"
+    about = WHOLE_SET_ABOUT.format(
+        count=len(EXPRESSIONS), sizes=", ".join(map(str, SIZES)),
+        size_notes=", ".join(SIZE_NOTES.get(s, str(s)) for s in SIZES))
+    with zipfile.ZipFile(ROOT / "packs" / "earthling-emoji-whole-set.zip", "w") as z:
+        zip_entry(z, f"{folder}/ABOUT.txt", about.replace("\n", "\r\n"))
+        zip_entry(z, f"{folder}/preview.png", (ROOT / "preview.png").read_bytes())
+        for n in EXPRESSIONS:
+            zip_entry(z, f"{folder}/svg/earthling-{n}.svg", (ROOT / "svg" / f"earthling-{n}.svg").read_bytes())
+        for size in SIZES:
+            for n in EXPRESSIONS:
+                zip_entry(z, f"{folder}/png/{size}/earthling-{n}.png",
+                          (ROOT / "png" / str(size) / f"earthling-{n}.png").read_bytes())
 
 
 def write_packs(rsvg):
