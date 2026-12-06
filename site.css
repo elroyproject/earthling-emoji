@@ -243,32 +243,7 @@
   font-weight: 400;
 }
 
-/* ---------- Credit, uses, rules ---------- */
-
-.ee-credit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  background: var(--ee-tint);
-  border-left: 6px solid var(--ee-green);
-  padding: 1rem 1.25rem;
-  margin: 0 0 1rem;
-  max-width: 44rem;
-}
-
-.ee-credit p {
-  flex: 1 1 18rem;
-  margin: 0;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.ee-status {
-  font-size: 0.9rem;
-  color: var(--ee-dark);
-  font-weight: 700;
-}
+/* ---------- Uses and rules ---------- */
 
 .ee-uses {
   display: grid;

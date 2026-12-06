@@ -4,7 +4,7 @@
 # Earthling Emoji™
 A planet-friendly, open-source emoji character for universal use.
 
-![The Earthling in 9 expressions](./preview.png)
+![The Earthling in 12 expressions](./preview.png)
 
 Earthlings are champions of nature, always striving to protect and beautify
 our home planet. The **Earthling Emoji** gives people a planet-friendly,
@@ -28,6 +28,7 @@ no credit needed.
 | ![](./png/72/earthling-smile.png) | `smile` | ![](./png/72/earthling-frown.png) | `frown` | ![](./png/72/earthling-heart-eyes.png) | `heart-eyes` |
 | ![](./png/72/earthling-wink.png) | `wink` | ![](./png/72/earthling-crying.png) | `crying` | ![](./png/72/earthling-worried.png) | `worried` |
 | ![](./png/72/earthling-sleepy.png) | `sleepy` | ![](./png/72/earthling-thinking.png) | `thinking` | ![](./png/72/earthling-celebrating.png) | `celebrating` |
+| ![](./png/72/earthling-frustrated.png) | `frustrated` | ![](./png/72/earthling-shocked.png) | `shocked` | ![](./png/72/earthling-grateful.png) | `grateful` |
 
 ## Download
 
@@ -82,14 +83,13 @@ CC0 dedication covers the artwork; it doesn't cover the name.
 ## The website
 
 **earthlingemoji.com** is served from this repository by GitHub Pages. It
-lets anyone choose a face, download it at any size, and copy the credit
-line (credit is optional). It offers the files in `png/` and `svg/`
+lets anyone choose a face and download it at any size. It offers the files in `png/` and `svg/`
 directly, so it never keeps a copy of its own.
 
 | File | What it holds |
 |---|---|
 | `index.html` | The landing page |
-| `site.js` | Draws the faces and their downloads, and copies the credit |
+| `site.js` | Draws the faces and their downloads |
 | `site.css` | The page's look, on top of the Elroy Project core's |
 | `colors.css` | The Earthling's colors, for the page. **Written by `build.py`**, so the colors are only ever typed there |
 | `faces.js` | The list of faces and sizes. **Written by `build.py`**, so adding or removing a face updates the page too |
@@ -134,6 +134,8 @@ The Earthling began as two expressions, Smile and Frown, drawn in
 Illustrator. In November 2026 it was redrawn as plain vector shapes (the
 original mouths were small embedded pictures), and seven new expressions
 were added: heart eyes, wink, crying, worried, sleepy, thinking, and
-celebrating. In December 2026 the artwork moved from CC BY 4.0 to the
+celebrating. In December 2026 three more joined, chosen for the feelings
+of climate work: frustrated, shocked, and grateful. Celebrating got
+cheering arms. The same month the artwork moved from CC BY 4.0 to the
 public domain (CC0), so it can travel anywhere without conditions, and
 the code got its own MIT license.

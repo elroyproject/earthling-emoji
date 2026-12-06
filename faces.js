@@ -11,7 +11,10 @@ export const FACES = [
   { name: "worried", label: "Worried" },
   { name: "sleepy", label: "Sleepy" },
   { name: "thinking", label: "Thinking" },
-  { name: "celebrating", label: "Celebrating" }
+  { name: "celebrating", label: "Celebrating" },
+  { name: "frustrated", label: "Frustrated" },
+  { name: "shocked", label: "Shocked" },
+  { name: "grateful", label: "Grateful" }
 ];
 
 export const SIZES = [72, 512, 1024];
