@@ -113,9 +113,10 @@ def brows(left, right):
     return "".join(line(f"M{a[0]},{a[1]} L{b[0]},{b[1]}", FINE) for a, b in (left, right))
 
 
-def heart(x, y):
-    """A heart the size of an eye, centered on (x, y), with soft points."""
-    return (f'<path transform="translate({x} {y}) scale(0.8)" fill="{C["heart"]}" stroke="{C["heart"]}" '
+def heart(x, y, s=0.8):
+    """A heart centered on (x, y), with soft points. At the default size
+    it's as big as an eye."""
+    return (f'<path transform="translate({x} {y}) scale({s})" fill="{C["heart"]}" stroke="{C["heart"]}" '
             'stroke-width="2.5" stroke-linejoin="round" '
             'd="M0,9 C-4,5.5 -10,1.8 -10,-3.2 C-10,-7.2 -6.8,-9.5 -4.1,-9.5 C-2,-9.5 -0.6,-8.3 0,-6.9 '
             'C0.6,-8.3 2,-9.5 4.1,-9.5 C6.8,-9.5 10,-7.2 10,-3.2 C10,1.8 4,5.5 0,9 Z"/>')
@@ -170,6 +171,45 @@ def thinking_hand(x, y, angle=0, s=1.0):
             f'{silhouette(fist_and_finger)}{silhouette(thumb)}</g>')
 
 
+FINGERS = ((-9, -20), (-3, -7), (3, 7), (9, 20))     # each finger's base x and tilt
+
+
+def open_hand(x, y, angle=0, s=1.0, thumb=-1, arm=0, outline=True, part="all", closed=False):
+    """An open hand, fingers spread and up, with the thumb on the left
+    (thumb=-1) or the right (thumb=1). With arm > 0, a forearm of that
+    length runs down from the wrist. Outlined, the hand and arm are one
+    shape with one outline, for hands in front of the face; plain, they
+    are flat green like the antennae, for arms reaching out from behind
+    the head. part="hand" leaves the thumb off and part="thumb" draws only
+    the thumb, so the thumb can wrap over something the hand holds.
+    closed=True keeps the fingers together, for a gentle hold, with fine
+    lines between them."""
+    palm = '<rect x="-13" y="-6" width="26" height="22" rx="10"/>'
+    if closed:
+        fingers = "".join(f'<rect x="{fx - 3.6}" y="-21" width="7.2" height="24" rx="3.6"/>'
+                          for fx in (-9.5, -3.2, 3.2, 9.5))
+        gaps = '<path d="' + "".join(f"M{gx},-16 L{gx},-6" for gx in (-6.3, 0, 6.3)) + '"/>'
+    else:
+        fingers = "".join(f'<rect x="{fx - 3.8}" y="-25" width="7.6" height="26" rx="3.8" transform="rotate({a} {fx} 2)"/>'
+                          for fx, a in FINGERS)
+        gaps = ""
+    thumb_shape = (f'<rect x="-3.8" y="-18" width="7.6" height="21" rx="3.8" '
+                   f'transform="translate({11 * thumb} 8) rotate({(30 if closed else 62) * thumb})"/>')
+    forearm = f'<rect x="-8" y="8" width="16" height="{arm}" rx="8"/>' if arm else ""
+    shapes = {"all": forearm + palm + fingers + thumb_shape,
+              "hand": forearm + palm + fingers,
+              "thumb": thumb_shape}[part]
+    body = silhouette(shapes, gaps if part != "thumb" else "") if outline else f'<g fill="{C["green"]}">{shapes}</g>'
+    return f'<g transform="translate({x} {y}) rotate({angle}) scale({s})">{body}</g>'
+
+
+def cheering_arms():
+    """Both arms up in a cheer, flat green like the antennae, reaching out
+    from behind the head."""
+    return (open_hand(30, 92, -24, 1.05, 1, 70, outline=False) +
+            open_hand(220, 92, 24, 1.05, -1, 70, outline=False))
+
+
 def zzz():
     """Three Zs drifting up, for sleepy."""
     out = []
@@ -181,9 +221,9 @@ def zzz():
 
 def confetti():
     """Soft pieces of confetti in the six Climate Colors."""
-    bits = [(30, 70, 20), (40, 108, -30), (24, 150, 45), (214, 78, -20), (226, 118, 35),
-            (210, 165, -45), (118, 22, 15), (150, 30, -40), (95, 34, 60), (226, 30, 10),
-            (20, 36, -15), (232, 200, 30), (22, 198, -30)]
+    bits = [(44, 236, 20), (16, 150, -30), (40, 30, 45), (188, 92, -20), (236, 150, 35),
+            (210, 30, -45), (118, 22, 15), (150, 30, -40), (95, 34, 60), (128, 52, 10),
+            (14, 52, -15), (238, 200, 30), (14, 200, -30)]
     out = []
     for i, (x, y, a) in enumerate(bits):
         color = C["confetti"][i % 6]
@@ -194,11 +234,52 @@ def confetti():
     return "".join(out)
 
 
+def steam(x, y, flip=1):
+    """A puff of steam, for frustrated."""
+    circles = [(0, 0, 9), (11 * flip, -8, 8), (20 * flip, 3, 7), (8 * flip, 7, 7)]
+    shapes = "".join(f'<circle cx="{x + cx}" cy="{y + cy}" r="{r}"/>' for cx, cy, r in circles)
+    return (f'<g fill="#c9d6dc" stroke="#8fa3ad" stroke-width="5">{shapes}</g>'
+            f'<g fill="#e3ebee">{shapes}</g>')
+
+
+def big_eyes(k=1.18):
+    """The open eyes, a little wider, for shocked."""
+    return ink(f'<g transform="translate({LX} {EY}) scale({k}) translate({-LX} {-EY})">{LEFT_EYE}</g>'
+               f'<g transform="translate({RX} {EY}) scale({k}) translate({-RX} {-EY})">{RIGHT_EYE}</g>')
+
+
+def blush():
+    """Soft pink cheeks."""
+    return "".join(f'<ellipse cx="{x}" cy="157" rx="7" ry="4" fill="#f29ca3" opacity="0.8"/>' for x in (94, 153))
+
+
+def arched_brows(lift=0):
+    """Gently raised, curved brows."""
+    return (line(f"M104,{130 - lift} Q110,{125 - lift} 116,{127 - lift}", FINE) +
+            line(f"M129,{127 - lift} Q135,{125 - lift} 141,{130 - lift}", FINE))
+
+
+def grimace():
+    """A clenched, toothy mouth, within the original smile's width."""
+    return (f'<rect x="101" y="161" width="45" height="15" rx="6" fill="{C["white"]}" '
+            f'stroke="{C["ink"]}" stroke-width="{FINE}" stroke-linejoin="round"/>' +
+            line("M103,168.5 L144,168.5", 2.6) +
+            "".join(line(f"M{x},162.5 L{x},174.5", 2.6) for x in (112, 123.5, 135)))
+
+
+def open_o():
+    """A round, open mouth, for shocked."""
+    return (f'<ellipse cx="123.5" cy="172" rx="8.5" ry="10.5" fill="#2b1d1d" '
+            f'stroke="{C["ink"]}" stroke-width="{FINE}"/>')
+
+
 # ----------------------------------------------------------- expressions
 
 # Each expression: (what it is, what's drawn behind the body, what's
 # drawn on top of the face). Order here is the order on the preview sheet.
 SAD_BROWS = ((104, 130), (115, 126.5)), ((129.5, 126.5), (140.5, 130))
+CROSS_BROWS = ((104, 127.8), (114.5, 132)), ((130, 132), (140.5, 127.8))      # lower and steeper
+SOFT = line("M98,165 Q124,180 150,165")                          # grateful: a gentle smile
 
 EXPRESSIONS = {
     "smile": ("Smiling", "", eyes() + SMILE),
@@ -210,7 +291,12 @@ EXPRESSIONS = {
     "sleepy": ("Sleepy", "", shut_eye(LX) + shut_eye(RX) + CONTENT + zzz()),
     "thinking": ("Thinking", "", eyes() + brows(((104, 129), (115, 129)), ((129.5, 127), (140.5, 125.5))) +
                  HMM + thinking_hand(170, 212, -30, 1.25)),
-    "celebrating": ("Celebrating", confetti(), happy_eye(LX) + happy_eye(RX) + open_smile()),
+    "celebrating": ("Celebrating", confetti() + cheering_arms(), happy_eye(LX) + happy_eye(RX) + open_smile()),
+    "frustrated": ("Frustrated", "", eyes() + brows(*CROSS_BROWS) + grimace() +
+                   steam(18, 104, 1) + steam(232, 104, -1)),
+    "shocked": ("Shocked", "", big_eyes() + arched_brows(2.2) + open_o()),
+    "grateful": ("Grateful", "", shut_eye(LX) + shut_eye(RX) + blush() + SOFT +
+                 heart(200, 106, 1.4) + heart(225, 76, 0.95)),
 }
 
 # ---------------------------------------------------------------- output
