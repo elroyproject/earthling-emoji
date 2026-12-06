@@ -218,11 +218,13 @@ def cheering_arms():
 
 
 def zzz():
-    """Three Zs drifting up, for sleepy."""
+    """Three Zs drifting up, for sleepy: the face's blue with the rim's
+    dark green around it, so they show on light and dark backgrounds."""
     out = []
-    for x, y, s in ((206, 98, 1.0), (222, 72, 0.8), (234, 52, 0.62)):
+    for x, y, s in ((205, 97, 1.1), (222, 70, 0.88), (235, 49, 0.68)):
         w = 16 * s
-        out.append(line(f"M{x},{y} L{x + w},{y} L{x},{y + w} L{x + w},{y + w}", FINE * s, C["dark"]))
+        d = f"M{x},{y} L{x + w},{y} L{x},{y + w} L{x + w},{y + w}"
+        out.append(line(d, (FINE + 3.4) * s, C["dark"]) + line(d, FINE * s, C["face"]))
     return "".join(out)
 
 
