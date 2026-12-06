@@ -13,6 +13,9 @@ It writes:
                                       landing page (index.html)
     colors.css                        the Earthling's colors, for the
                                       landing page
+    packs/earthling-emoji-slack.zip   every face at 128 pixels, named for
+    packs/earthling-emoji-discord.zip Slack (earthling-smile) and Discord
+                                      (earthling_smile), with how to add them
 
 The body (antennae, head, face) is written once, below. Each expression
 adds only what's different: its eyes, its mouth, and anything extra (a
@@ -29,12 +32,16 @@ The drawing is 250 x 250 units, the size of the original artwork. Smile
 and Frown are the original Earthling, redrawn as plain vector shapes.
 """
 
+import io
 import shutil
 import subprocess
+import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZES = (72, 512, 1024)
+PACK_SIZE = 128      # the size Slack and Discord show custom emoji best at
 
 # ---------------------------------------------------------------- colors
 
@@ -380,7 +387,99 @@ def main():
             im.save(f, optimize=True)
     except ImportError:
         pass
-    print(f"Wrote {len(EXPRESSIONS)} expressions as SVG and PNG ({', '.join(map(str, SIZES))}), plus the preview.")
+    write_packs(rsvg)
+    print(f"Wrote {len(EXPRESSIONS)} expressions as SVG and PNG ({', '.join(map(str, SIZES))}), "
+          f"plus the preview and the Slack and Discord packs.")
+
+
+# ------------------------------------------------------------ chat packs
+
+# How to add each pack, written into the pack itself. {count} and {first}
+# are filled in, so the words follow EXPRESSIONS.
+PACKS = {
+    "slack": {
+        "name": lambda n: f"earthling-{n}",
+        "how": """EARTHLING EMOJI FOR SLACK
+{count} custom emoji, {size} x {size} pixels, with clear backgrounds.
+Public domain (CC0): use them anywhere, no credit needed.
+
+TO ADD THEM
+1. In Slack on a computer, click the smiley face in any message box,
+   then click Add Emoji.
+2. Click Upload Image and choose a file from this folder.
+3. Name it the same as the file, without .png: {first}
+4. Click Save. Repeat for each face.
+
+Then type :earthling- in any message to see them all.
+
+TIP: Slack lets one emoji have more than one name. To make
+:earthling-angry: work too, open Customize Workspace, click Add Alias,
+and point it at earthling-frustrated.
+
+More faces, sizes, and the vector files: https://earthlingemoji.com
+""",
+    },
+    "discord": {
+        "name": lambda n: f"earthling_{n.replace('-', '_')}",
+        "how": """EARTHLING EMOJI FOR DISCORD
+{count} custom emoji, {size} x {size} pixels, with clear backgrounds.
+Public domain (CC0): use them anywhere, no credit needed.
+
+TO ADD THEM (you need permission to manage the server's emoji)
+1. Open Server Settings, then Emoji, then click Upload Emoji.
+2. Choose a file from this folder. Discord names each emoji after its
+   file, like {first}, so there's nothing to type. Repeat for each face.
+
+Then type :earthling_ in any message to see them all.
+
+The set uses {count} of the 50 emoji slots a server has without boosts.
+
+More faces, sizes, and the vector files: https://earthlingemoji.com
+""",
+    },
+}
+
+# A fixed date inside the zips, so rebuilding without changing a face
+# gives the same files, and git sees no change.
+ZIP_DATE = (2026, 1, 1, 0, 0, 0)
+
+
+def zip_entry(z, name, data):
+    info = zipfile.ZipInfo(name, ZIP_DATE)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o644 << 16
+    z.writestr(info, data)
+
+
+def write_packs(rsvg):
+    """One zip per chat app: every face at PACK_SIZE, named the way that
+    app expects, plus how to add them."""
+    (ROOT / "packs").mkdir(exist_ok=True)
+    images = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for n in EXPRESSIONS:
+            out = Path(tmp) / f"{n}.png"
+            subprocess.run([rsvg, "-w", str(PACK_SIZE), "-h", str(PACK_SIZE),
+                            str(ROOT / "svg" / f"earthling-{n}.svg"), "-o", str(out)], check=True)
+            images[n] = out.read_bytes()
+    try:
+        from PIL import Image
+        for n, data in images.items():
+            im = Image.open(io.BytesIO(data))
+            im.load()
+            buf = io.BytesIO()
+            im.save(buf, format="PNG", optimize=True)
+            images[n] = buf.getvalue()
+    except ImportError:
+        pass
+    for app, pack in PACKS.items():
+        folder = f"earthling-emoji-{app}"
+        how = pack["how"].format(count=len(EXPRESSIONS), size=PACK_SIZE,
+                                 first=pack["name"](next(iter(EXPRESSIONS))))
+        with zipfile.ZipFile(ROOT / "packs" / f"{folder}.zip", "w") as z:
+            zip_entry(z, f"{folder}/HOW-TO-ADD.txt", how.replace("\n", "\r\n"))
+            for n, data in images.items():
+                zip_entry(z, f"{folder}/{pack['name'](n)}.png", data)
 
 
 if __name__ == "__main__":
