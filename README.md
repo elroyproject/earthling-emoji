@@ -35,14 +35,23 @@ no credit needed.
 | Folder | What's in it |
 |---|---|
 | `svg/` | **Vector files**, one per expression. Sharp at any size, and editable in Illustrator, Figma, Inkscape, or any vector app |
-| `png/72/` | Small PNGs, for chat apps and custom emoji (Slack, Discord) |
+| `png/72/` | Small PNGs, for chat apps and custom emoji |
 | `png/512/` | Medium PNGs, for avatars and profile pictures |
 | `png/1024/` | Large PNGs, for print and app icons |
 | `preview.png` | Every expression on one sheet |
+| `packs/` | **Chat packs:** every face at 128 pixels, named and zipped for Slack (`earthling-smile`) and Discord (`earthling_smile`), with how to add them |
 
 Every file is named `earthling-<name>`, so `earthling-wink.svg` and
 `png/512/earthling-wink.png` are the same face. PNGs have a clear
 background.
+
+### Chat packs
+For a whole team or community, the easiest start is a chat pack:
+[Slack](./packs/earthling-emoji-slack.zip) or
+[Discord](./packs/earthling-emoji-discord.zip). Each zip holds every face,
+sized and named the way that app expects, plus a short `HOW-TO-ADD.txt`.
+Discord names don't allow hyphens, so its faces use underscores
+(`:earthling_smile:`).
 
 ---
 
@@ -119,8 +128,8 @@ same measurements, so the set stays cohesive.
 * **The Earthling's colors or shape:** change `COLORS` or `BODY`, and every
   expression follows.
 * **After any change,** run `python3 source/build.py` from the top of the
-  repository. It rewrites every SVG and PNG, the preview sheet, and the
-  website's list of faces and colors. PNGs
+  repository. It rewrites every SVG and PNG, the preview sheet, the chat
+  packs, and the website's list of faces and colors. PNGs
   need `rsvg-convert` (`brew install librsvg` on a Mac); see the top of
   `build.py`.
 
