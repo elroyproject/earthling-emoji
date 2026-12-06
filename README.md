@@ -1,7 +1,7 @@
 [![Artwork: CC0 1.0](https://img.shields.io/badge/Artwork-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-lightgrey.svg)](./LICENSE-CODE)
 
-# Earthling Emoji™
+# Earthling Emoji
 A planet-friendly, open-source emoji character for universal use.
 
 ![The Earthling in 12 expressions](./preview.png)
